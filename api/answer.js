@@ -1,9 +1,16 @@
-export default function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ output: "Method not allowed" });
   }
 
-  const { query } = req.body;
+  let body = req.body;
+
+  // Fix for Vercel parsing issue
+  if (typeof body === "string") {
+    body = JSON.parse(body);
+  }
+
+  const query = body?.query || "";
 
   const numbers = query.match(/\d+/g);
 
